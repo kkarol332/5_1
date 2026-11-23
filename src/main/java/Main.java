@@ -17,19 +17,47 @@ class Main {
       Service s = new Service();
       Scanner scanner = new Scanner(System.in);
 
-      System.out.println("Podaj imię:");
-      String name = scanner.nextLine();
-      System.out.println("Podaj wiek:");
-      int age = scanner.nextInt();
-      s.addStudent(new Student(name, age));
+      while (true) {
+        System.out.println("\nWybierz opcję:");
+        System.out.println("1 - Dodaj nowego studenta");
+        System.out.println("2 - Wypisz wszystkich studentów");
+        System.out.println("0 - Wyjście");
 
-      System.out.println("Studenci występujący w bazie:");
-      var students = s.getStudents();
-      for(Student current : students) {
-        System.out.println(current.ToString());
+        int option = scanner.nextInt();
+        scanner.nextLine(); 
+
+        switch (option) {
+          case 1:
+            System.out.println("Podaj imię:");
+            String name = scanner.nextLine();
+            System.out.println("Podaj wiek:");
+            int age = scanner.nextInt();
+            scanner.nextLine(); 
+
+            s.addStudent(new Student(name, age));
+            System.out.println("Dodano studenta.");
+            break;
+
+          case 2:
+            System.out.println("Studenci występujący w bazie:");
+            var students = s.getStudents();
+            for (Student current : students) {
+              System.out.println(current.ToString());
+            }
+            break;
+
+          case 0:
+            System.out.println("Zamykanie programu...");
+            scanner.close();
+            return; 
+
+          default:
+            System.out.println("Nieprawidłowa opcja. Spróbuj ponownie.");
+            break;
+        }
       }
     } catch (IOException e) {
-
+      System.out.println("Wystąpił błąd wejścia/wyjścia: " + e.getMessage());
     }
   }
 }
